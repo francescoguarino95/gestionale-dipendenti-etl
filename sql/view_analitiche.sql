@@ -39,3 +39,28 @@ SELECT
 FROM dipendente d
 LEFT JOIN dipartimento dip
     ON d.dipartimento_id = dip.id;
+
+
+-- Sintesi retributiva per reparto
+CREATE OR REPLACE VIEW vw_sintesi_stipendi_reparto AS
+SELECT
+    COALESCE(dep.nome, 'Non assegnato') AS reparto,
+    COUNT(d.id) AS num_dipendenti,
+    ROUND(AVG(d.stipendio), 2) AS stipendio_medio,
+    MIN(d.stipendio) AS stipendio_minimo,
+    MAX(d.stipendio) AS stipendio_massimo
+FROM dipendente d
+LEFT JOIN dipartimento dep ON d.dipartimento_id = dep.id
+WHERE d.stipendio IS NOT NULL
+GROUP BY COALESCE(dep.nome, 'Non assegnato');
+
+-- Distribuzione assunzioni e stipendi medi per anno
+CREATE OR REPLACE VIEW vw_dipendenti_per_anno_assunzione AS
+SELECT
+    EXTRACT(YEAR FROM data_assunzione)::INT AS anno_assunzione,
+    COUNT(*) AS num_dipendenti,
+    ROUND(AVG(stipendio), 2) AS stipendio_medio
+FROM dipendente
+WHERE data_assunzione IS NOT NULL
+  AND stipendio IS NOT NULL
+GROUP BY EXTRACT(YEAR FROM data_assunzione);

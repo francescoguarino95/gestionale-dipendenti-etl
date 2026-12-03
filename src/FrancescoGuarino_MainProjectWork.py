@@ -19,6 +19,7 @@ from FrancescoGuarino_DBProjectWork import (
     visualizza_elenco,
 )
 from FrancescoGuarino_ETLProjectWork import esegui_etl
+from FrancescoGuarino_AIProjectWork import assistente_sql_nl
 
 
 # Mostra il menu testuale e gestisce le scelte dell'utente
@@ -35,9 +36,10 @@ def menu():
         print("8. Importa nuovi dipendenti da CSV (ETL)")
         print("9. Visualizza report VIEW (reparti e trend assunzioni)")
         print("10. Genera grafici dalle VIEW in output/")
+        print("11. Assistente AI (domanda in italiano -> SQL)")
         print("0. Esci")
 
-        scelta = input("Scegli un'opzione 0-10: ").strip()
+        scelta = input("Scegli un'opzione 0-11: ").strip()
 
         if scelta == "1":
             aggiungi_dipendente()
@@ -61,6 +63,8 @@ def menu():
             report_trend_assunzioni()
         elif scelta == "10":
             genera_tutti_grafici()
+        elif scelta == "11":
+            assistente_sql_nl()
         elif scelta == "0":
             print("Esco dal programma.")
             break
